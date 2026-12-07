@@ -47,14 +47,17 @@ def send_request(method, url: str, timeout: int = 60, proxy: str = None, **kwarg
 
                 # Обработка XML
                 elif content_type.startswith(("application/xml", "text/xml")):
+                    #print("return XML")
                     return response.text
 
                 # Обработка изображений
                 elif content_type.startswith("image/"):
+                    #print("return image")
                     return response.content
 
                 # HTML ловим
                 elif content_type.startswith("text/html"):
+                    #print("return HTML")
                     raise DigisellerInvalidResponseError(
                         f"Received unexpected HTML content. "
                         f"Check the URL and parameters. Preview:\n{response.text[:300]}"
@@ -62,9 +65,12 @@ def send_request(method, url: str, timeout: int = 60, proxy: str = None, **kwarg
 
                 # Всё остальное
                 elif response.text:
+                    #print("return text")
                     return response.text
 
                 else:
+                    #print("return status code")
+                    #print(response.status_code)
                     return response.status_code
 
             elif response.status_code == 204:
